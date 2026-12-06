@@ -1,6 +1,6 @@
-<article class="user-card">
+<article appGradientBorder class="user-card">
   <header class="user-card__header">
-    <h2 class="user-card__name">{{ user.name }}</h2>
+    <h2 class="user-card__name">{{ user.name | uppercase }}</h2>
     <p class="user-card__username">
       &#64;{{ user.username }}
       <span class="user-card__id">ID {{ user.id }}</span>
@@ -18,7 +18,7 @@
       </div>
       <div class="user-card__row">
         <dt>Телефон:</dt>
-        <dd>{{ user.phone }}</dd>
+        <dd>{{ user.phone | phone:'international' }}</dd>
       </div>
       <div class="user-card__row">
         <dt>Веб-сайт:</dt>
@@ -85,5 +85,5 @@
       </div>
     </dl>
   </section>
-  <button class="user-card__delete-button" id="delete-user-{{ user.id }}" type="button" (click)="deleteUser.emit(user.id)">Удалить пользователя</button>
+  <button appBoldOnHover class="user-card__delete-button" id="delete-user-{{ user.id }}" type="button" (click)="deleteUser.emit(user.id)">Удалить пользователя</button>
 </article>

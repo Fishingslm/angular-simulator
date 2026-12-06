@@ -7,6 +7,8 @@ import {
   ReactiveFormsModule,
 } from '@angular/forms';
 import { IUser } from '../interfaces/IUser';
+import { BoldOnHoverDirective } from '../directives/bold-on-hover.directive';
+import { GradientBorderDirective } from '../directives/gradient-border.directive';
 
 type FormControls<T> = {
   [K in keyof T]: T[K] extends object
@@ -18,7 +20,7 @@ type UserFormValue = Omit<IUser, 'id'> & { id: string };
 
 @Component({
   selector: 'app-user-create',
-  imports: [ReactiveFormsModule],
+  imports: [ReactiveFormsModule, BoldOnHoverDirective, GradientBorderDirective],
   templateUrl: './user-create.component.html',
   styleUrl: './user-create.component.scss',
 })

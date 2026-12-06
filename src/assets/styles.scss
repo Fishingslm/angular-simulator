@@ -47,3 +47,23 @@ body.no-scroll {
   max-width: 1180px;
   margin: 0 auto;
 }
+
+.gradient-border-active {
+  background-image:
+    linear-gradient(var(--surface-color), var(--surface-color)),
+    linear-gradient(90deg, var(--gradient-border-colors));
+  background-origin: padding-box, border-box;
+  background-clip: padding-box, border-box;
+  background-size: 100% 100%, 200% 100%;
+  animation: gradient-border-move 2s ease-in-out infinite alternate;
+}
+
+@keyframes gradient-border-move {
+  from {
+    background-position: 0 0, 0% 50%;
+  }
+
+  to {
+    background-position: 0 0, 100% 50%;
+  }
+}
