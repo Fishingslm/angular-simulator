@@ -5,6 +5,7 @@
     <app-users-filter (searchChange)="setSearchQuery($event)"></app-users-filter>
 
     @if (filteredUsers$ | async; as users) {
+      <p>{{ users.length }} {{ users.length | plural:'пользователей':'пользователя':'пользователь' }}</p>
       <div class="users-page__grid">
         @for (user of users; track user.id) {
           <app-user-card [user]="user" (deleteUser)="deleteUser($event)"></app-user-card>
