@@ -1,3 +1,4 @@
+import { HttpErrorResponse } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import {
   BehaviorSubject,
@@ -67,8 +68,11 @@ export class UserService {
           tap((users: IUser[]): void => {
             this.setUsers(users);
           }),
-          catchError((): Observable<IUser[]> => {
-            this.messageService.showError('Не удалось загрузить пользователей.');
+          catchError((error: HttpErrorResponse): Observable<IUser[]> => {
+            if (error.status < 500) {
+              this.messageService.showError('Не удалось загрузить пользователей.');
+            }
+
             this.usersSubject.next([]);
 
             return of<IUser[]>([]);
