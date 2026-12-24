@@ -1,0 +1,58 @@
+<section class="posts">
+  <div class="container">
+    <h1 class="posts__title">Посты</h1>
+
+    <p-contextmenu #postMenu [model]="menuItems"></p-contextmenu>
+
+    <p-table
+      [value]="skeletonRows.length ? skeletonRows : posts"
+      [lazy]="true"
+      [paginator]="true"
+      [first]="first"
+      [rows]="rows"
+      [totalRecords]="totalRecords"
+      [rowsPerPageOptions]="[10, 20, 50]"
+      [showCurrentPageReport]="true"
+      currentPageReportTemplate="Страница {currentPage} из {totalPages} · Всего постов: {totalRecords}"
+      (onLazyLoad)="loadPosts($event)"
+      [contextMenu]="postMenu"
+      [(contextMenuSelection)]="selectedPost"
+    >
+      <ng-template #caption>
+        <a pButton id="create-post-link" routerLink="/posts/create">
+          Создать пост
+        </a>
+      </ng-template>
+
+      <ng-template #header>
+        <tr>
+          <th>Заголовок</th>
+          <th>Теги</th>
+          <th>Просмотры</th>
+        </tr>
+      </ng-template>
+
+      <ng-template #loadingbody>
+        <tr>
+          <td>
+            <p-skeleton width="90%" />
+          </td>
+          <td>
+            <p-skeleton width="75%" />
+          </td>
+          <td>
+            <p-skeleton width="4rem" />
+          </td>
+        </tr>
+      </ng-template>
+
+      <ng-template #body let-post>
+        <tr [pContextMenuRow]="post" (dblclick)="viewPost(post)">
+          <td>{{ post.title }}</td>
+          <td>{{ post.tags.join(', ') }}</td>
+          <td>{{ post.views }}</td>
+        </tr>
+      </ng-template>
+    </p-table>
+  </div>
+</section>

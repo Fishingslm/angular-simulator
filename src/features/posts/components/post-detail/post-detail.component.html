@@ -1,0 +1,15 @@
+<article class="post-detail">
+  <a routerLink="/posts">← К списку постов</a>
+
+  <p-card>
+    <div>Пост №{{ post.id }} · Автор №{{ post.userId }}</div>
+    <h1>{{ post.title }}</h1>
+    <p>{{ post.body }}</p>
+    <p>Теги: {{ post.tags.join(', ') }}</p>
+    <div>
+      Просмотры: {{ post.views }} ·
+      Лайки: {{ post.reactions.likes }} ·
+      Дизлайки: {{ post.reactions.dislikes }}
+    </div>
+  </p-card>
+</article>

@@ -1,0 +1,13 @@
+.post-detail {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 200px 24px 80px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.post-detail a {
+  display: inline-block;
+  margin-bottom: 20px;
+  color: var(--link-color);
+}

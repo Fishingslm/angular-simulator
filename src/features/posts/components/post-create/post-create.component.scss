@@ -1,0 +1,68 @@
+.post-create {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 200px 24px 80px;
+  color: var(--user-text-color);
+}
+
+.post-create a {
+  color: var(--link-color);
+}
+
+.create-form {
+  display: grid;
+  gap: 20px;
+  padding: 24px;
+  background-color: var(--surface-color);
+  border: 1px solid var(--user-border-color);
+  border-radius: 16px;
+}
+
+.create-form__field {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+
+.create-form__field label {
+  font-weight: 700;
+}
+
+.create-form__field input,
+.create-form__field textarea {
+  width: 100%;
+  min-width: 0;
+}
+
+.create-form__field textarea {
+  resize: vertical;
+}
+
+.create-form__row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.create-form__hint {
+  margin: 0;
+  line-height: 1.5;
+}
+
+.create-form__actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+@media (max-width: 600px) {
+  .create-form__row {
+    grid-template-columns: 1fr;
+  }
+
+  .create-form {
+    padding: 16px;
+  }
+}
