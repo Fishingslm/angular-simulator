@@ -1,0 +1,22 @@
+<form class="edit-form" [formGroup]="editForm" (ngSubmit)="savePost()">
+  <label for="edit-post-title">Заголовок</label>
+  <input pInputText id="edit-post-title" formControlName="title" />
+
+  <label for="edit-post-tags">Теги через запятую</label>
+  <input pInputText id="edit-post-tags" formControlName="tags" />
+
+  <label for="edit-post-views">Просмотры</label>
+  <input
+    pInputText
+    id="edit-post-views"
+    type="number"
+    min="0"
+    step="1"
+    formControlName="views"
+  />
+
+  <div class="edit-form__actions">
+    <p-button type="button" label="Отмена" severity="secondary" (onClick)="cancel()" />
+    <p-button type="submit" label="Сохранить" [disabled]="editForm.invalid" />
+  </div>
+</form>
