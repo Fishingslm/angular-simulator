@@ -1,0 +1,89 @@
+<section class="post-create">
+  <a class="post-create__back" routerLink="/posts">← К списку постов</a>
+  <h1>Создание поста</h1>
+
+  <form class="create-form" [formGroup]="createForm" (ngSubmit)="createPost()">
+    <div class="create-form__field">
+      <label for="create-post-title">Заголовок</label>
+      <input pInputText id="create-post-title" formControlName="title" required />
+    </div>
+
+    <div class="create-form__field">
+      <label for="create-post-body">Текст поста</label>
+      <textarea pTextarea id="create-post-body" formControlName="body" rows="6" required></textarea>
+    </div>
+
+    <div class="create-form__field">
+      <label for="create-post-tags">Теги через запятую (необязательно)</label>
+      <input pInputText id="create-post-tags" formControlName="tags" placeholder="горы, поход" />
+    </div>
+
+    <div class="create-form__row">
+      <div class="create-form__field">
+        <label for="create-post-user">ID автора</label>
+        <input
+          pInputText
+          id="create-post-user"
+          type="number"
+          formControlName="userId"
+          min="1"
+          step="1"
+          required
+        />
+      </div>
+
+      <div class="create-form__field">
+        <label for="create-post-views">Просмотры</label>
+        <input
+          pInputText
+          id="create-post-views"
+          type="number"
+          formControlName="views"
+          min="0"
+          step="1"
+          required
+        />
+      </div>
+    </div>
+
+    <div class="create-form__row" formGroupName="reactions">
+      <div class="create-form__field">
+        <label for="create-post-likes">Лайки</label>
+        <input
+          pInputText
+          id="create-post-likes"
+          type="number"
+          formControlName="likes"
+          min="0"
+          step="1"
+          required
+        />
+      </div>
+
+      <div class="create-form__field">
+        <label for="create-post-dislikes">Дизлайки</label>
+        <input
+          pInputText
+          id="create-post-dislikes"
+          type="number"
+          formControlName="dislikes"
+          min="0"
+          step="1"
+          required
+        />
+      </div>
+    </div>
+
+    @if (createForm.invalid && createForm.dirty) {
+      <p class="create-form__hint">
+        Заполни заголовок и текст. ID автора должен быть целым числом от 1,
+        просмотры и реакции — целыми числами от 0.
+      </p>
+    }
+
+    <div class="create-form__actions">
+      <a routerLink="/posts">Отмена</a>
+      <p-button type="submit" label="Создать пост" [disabled]="createForm.invalid || isSubmitting" />
+    </div>
+  </form>
+</section>

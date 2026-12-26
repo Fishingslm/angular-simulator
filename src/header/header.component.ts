@@ -44,6 +44,11 @@ export class HeaderComponent implements OnDestroy {
       title: 'Пользователи',
       path: '/users',
     },
+    {
+      id: 3,
+      title: 'Посты',
+      path: '/posts',
+    },
   ];
   currentTime: string = new Date().toLocaleString('ru-RU').replace(',', '');
   clickCount: number = 0;
