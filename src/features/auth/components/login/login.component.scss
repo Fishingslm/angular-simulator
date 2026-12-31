@@ -1,0 +1,29 @@
+.login {
+  max-width: 460px;
+  margin: 0 auto;
+  padding: 200px 20px 80px;
+}
+
+.login__form {
+  display: grid;
+  gap: 20px;
+  padding: 24px;
+  background-color: var(--surface-color);
+  border: 1px solid var(--user-border-color);
+  border-radius: 16px;
+}
+
+.login__form h1 {
+  margin: 0;
+}
+
+.login__field {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+
+.login__field input {
+  width: 100%;
+  min-width: 0;
+}

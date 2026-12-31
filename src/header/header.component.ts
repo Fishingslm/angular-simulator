@@ -1,6 +1,6 @@
 import { Component, OnDestroy, inject } from '@angular/core';
 import { INavigationItem } from '../interfaces/INavigationItem';
-import { RouterLink, RouterLinkActive } from '@angular/router';
+import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { AsyncPipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ToggleSwitchModule } from 'primeng/toggleswitch';
@@ -13,6 +13,8 @@ import { SelectButtonModule } from 'primeng/selectbutton';
 import { Theme } from '../enums/Theme';
 import { Observable } from 'rxjs';
 import { IThemeState } from '../interfaces/IThemeState';
+import { AuthService } from '../features/auth/services/auth.service';
+import { IAuthUser } from '../features/auth/interfaces/IAuthUser';
 
 @Component({
   selector: 'app-header',
@@ -23,6 +25,10 @@ import { IThemeState } from '../interfaces/IThemeState';
 export class HeaderComponent implements OnDestroy {
 
   private readonly themeService: ThemeService = inject(ThemeService);
+  private readonly authService: AuthService = inject(AuthService);
+  private readonly router: Router = inject(Router);
+
+  readonly currentUser$: Observable<IAuthUser | null> = this.authService.currentUser$;
   readonly themeState$: Observable<IThemeState> = this.themeService.state$;
   readonly colorModes: typeof ColorMode = ColorMode;
   readonly sunIcon: IconDefinition = faSun;
@@ -70,6 +76,11 @@ export class HeaderComponent implements OnDestroy {
 
   setTheme(theme: Theme): void {
     this.themeService.setTheme(theme);
+  }
+
+  logout(): void {
+    this.authService.logout();
+    this.router.navigate(['/login']);
   }
 
   private startClock(): void {

@@ -42,6 +42,21 @@
     </div>
 
     <div class="header__widget container">
+      @if (currentUser$ | async; as user) {
+        <div class="header__account">
+          <span class="header__username">{{ user.firstName }} {{ user.lastName }}</span>
+
+          <button
+            class="header__button header__logout"
+            id="header-logout-button"
+            type="button"
+            (click)="logout()"
+          >
+            Выйти
+          </button>
+        </div>
+      }
+
       @if (showClock) {
         <p class="header__time" id="current-time">{{ currentTime }}</p>
       } @else {
