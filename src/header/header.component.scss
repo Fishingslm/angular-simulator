@@ -122,3 +122,28 @@
   font-size: 0.625rem;
   line-height: 1;
 }
+
+.header__account {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+  margin-right: auto;
+}
+
+.header__username {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.header__logout {
+  width: 100px;
+  flex-shrink: 0;
+}
+
+.header__logout:hover {
+  background-color: var(--accent-color);
+}

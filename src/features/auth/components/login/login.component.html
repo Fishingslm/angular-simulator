@@ -1,0 +1,35 @@
+<section class="login">
+  <form class="login__form" [formGroup]="loginForm" (ngSubmit)="login()">
+    <h1>Вход в аккаунт</h1>
+
+    <div class="login__field">
+      <label for="login-username">Логин</label>
+      <input
+        pInputText
+        id="login-username"
+        formControlName="username"
+        autocomplete="username"
+        required
+      />
+    </div>
+
+    <div class="login__field">
+      <label for="login-password">Пароль</label>
+      <input
+        pInputText
+        id="login-password"
+        type="password"
+        formControlName="password"
+        autocomplete="current-password"
+        required
+      />
+    </div>
+
+    <p-button
+      type="submit"
+      label="Войти"
+      [loading]="isSubmitting"
+      [disabled]="loginForm.invalid || isSubmitting"
+    />
+  </form>
+</section>
